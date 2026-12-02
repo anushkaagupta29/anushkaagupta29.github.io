@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
+<script>document.documentElement.classList.add('has-js')</script>
 <style>
 /* Layout: a floating, cut-away low-poly hostel room in Manipal. Every object with a dot is one part of the story.
    Real-material palette: sage hostel walls, terrazzo floor, teak, indigo block print, mustard, rust, olive.
@@ -65,6 +66,9 @@ h1,h2,h3{text-wrap:balance}
 .intro{position:absolute;top:max(1.25rem,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));max-width:min(25rem,calc(100% - 32px))}
 .intro h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:.95;letter-spacing:-.02em;margin:0}
 .intro p{margin:.55rem 0 0;font-size:.98rem;color:var(--w-ink);max-width:23rem}
+.intro .contactline{font-size:.86rem;margin-top:.7rem;pointer-events:auto;position:relative;z-index:2}
+.intro .contactline a{color:var(--w-ink);text-underline-offset:3px}
+html:not(.has-js) .needs-js{display:none!important}
 .intro .hint{font-family:var(--hand);font-size:1.02rem;color:var(--w-muted);margin-top:.35rem}
 .intro{transition:opacity .35s ease}
 .world.focused .intro{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
@@ -136,6 +140,7 @@ section.block{padding-block:3.5rem 0}
 .facts dd{margin:0;min-width:0}
 .contact{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center}
 .contact code{font-family:var(--body);font-weight:600;font-size:1.05rem;user-select:all;overflow-wrap:anywhere}
+.contact a[href^="mailto:"]{font-weight:600;font-size:1.05rem;overflow-wrap:anywhere}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
 /* ---------- terminal, bubble ---------- */
 .term{background:#1B1E24;color:#D6DAE0;border-radius:6px;padding:.7rem .8rem;font-family:var(--mono);font-size:.82rem;line-height:1.5;margin:0 0 .6rem}
@@ -212,8 +217,8 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-si
 /* ---------- tour ---------- */
 .intro .tourbtn{pointer-events:auto;margin-top:.75rem;background:var(--w-ink);color:var(--w-card);border-color:var(--w-ink)}
 .intro .tourbtn:hover{opacity:.88}
-.intro .maplink{pointer-events:auto;display:inline-block;margin:.75rem 0 0 .7rem;font-size:.85rem;color:var(--w-ink);text-underline-offset:3px}
-@media (max-width:600px){.intro .maplink{margin-left:0}}
+.intro .maplink{pointer-events:auto;display:block;width:max-content;max-width:100%;margin:.65rem 0 0;font-size:.85rem;color:var(--w-ink);text-underline-offset:3px}
+
 .tourbar{position:absolute;left:50%;bottom:calc(max(.9rem,env(safe-area-inset-bottom,0px)) + 3rem);transform:translateX(-50%);pointer-events:auto;display:flex;align-items:center;gap:.7rem;
   background:var(--w-chip);border:1px solid var(--w-line);border-radius:999px;padding:.25rem .3rem .25rem .9rem;font-size:.82rem;color:var(--w-ink);backdrop-filter:blur(6px);white-space:nowrap}
 .tprog{width:7rem;height:4px;border-radius:2px;background:var(--w-line);overflow:hidden}
@@ -269,11 +274,13 @@ body.drafts p.note{display:block}
   <div class="over" id="over">
     <div class="intro">
       <h1>Anushka Gupta</h1>
-      <p>Born in Jaipur, seven schools across India, now studying CS at MIT Manipal. This is my first hostel room. Everything with a dot is something I've built or am still learning.</p>
-      <p class="hint" id="hint">drag to look around, click anything with a dot, or click the floor to send the robot somewhere.</p>
-      <button class="pill tourbtn" type="button" id="tourBtn">Take the 60-second tour</button><a class="maplink" href="#journey">or follow my seven schools ↓</a>
+      <p>Born in Jaipur, seven schools across India, now studying CS at MIT Manipal. This is my first hostel room.<span class="needs-js"> Everything with a dot is something I've built or am still learning.</span></p>
+      <p class="hint needs-js" id="hint">drag to look around, click anything with a dot, or click the floor to send the robot somewhere.</p>
+      <button class="pill tourbtn needs-js" type="button" id="tourBtn">Take the 60-second tour</button><a class="maplink" href="#journey">Jump to the map of my seven schools ↓</a>
+      <p class="contactline">Contact: <a href="mailto:anushkaguptacoreinbox@gmail.com">anushkaguptacoreinbox@gmail.com</a> · <a href="https://github.com/anushkaagupta29">GitHub</a> · <a href="https://www.linkedin.com/in/anushka-gupta-9a06a439b/">LinkedIn</a></p>
+      <noscript><p>The 3D room needs JavaScript. Everything in it is listed below.</p></noscript>
     </div>
-    <div class="corner"><a class="pill" href="Anushka_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="pill" href="#logbook">Logbook</a><span><span class="tzl">Manipal </span><b id="ist">--:--</b></span><button class="pill" type="button" id="rainBtn" aria-pressed="false">Rain</button><button class="pill" type="button" id="dn">Lights off</button></div>
+    <div class="corner"><a class="pill" href="Anushka_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="pill" href="#logbook">Logbook</a><span class="needs-js"><span class="tzl">Manipal </span><b id="ist"></b></span><button class="pill needs-js" type="button" id="rainBtn" aria-pressed="false">Rain</button><button class="pill needs-js" type="button" id="dn">Lights off</button></div>
     <div id="dots"></div>
     <div class="bubble" id="bubble" hidden></div>
     <div class="tourbar" id="tourbar" hidden><span id="tourtxt">Tour</span><span class="tprog"><i id="tourfill"></i></span><button class="pill" type="button" id="tourStop">Stop</button></div>
@@ -326,18 +333,22 @@ body.drafts p.note{display:block}
     <div class="items">
       <article class="item"><p class="where">the tablet on the bed</p><h3>ShiftKart</h3><p>Same-day pay for shift workers, without the scams. A full-stack staffing marketplace with escrowed payments on a double-entry ledger, idempotent payouts, scam-blocking chat, offline gate check-in and Karnataka gig-worker law built in. 1,000 simultaneous bookings for 50 places: exactly 50 got in.</p><p class="meta">TypeScript · PostgreSQL/PostGIS · built with AI-assisted development · <a href="https://github.com/anushkaagupta29/shiftkart">GitHub</a></p></article>
       <article class="item"><p class="where">the desk setup</p><h3>Business Health Monitor</h3><p>Five years of P&amp;L for Zomato, Nykaa and Paytm in one SQLite database. SQL window functions work out year-on-year growth and cost ratios, and the Gemini API writes a health report for each company.</p><p class="meta">Python · SQL · SQLite · Matplotlib · Gemini API · Apr–Jun 2026 · <a href="https://github.com/anushkaagupta29/business-health-monitor">GitHub</a></p></article>
-      <article class="item"><p class="where">the phone</p><h3>Telecom churn prediction</h3><p>An end-to-end pipeline that predicts which telecom customers are about to leave, explains each prediction with SHAP values, and puts the drivers in a Tableau dashboard. A Random Forest on 7,043 customers reaches an AUC-ROC of 0.816, and fixing the class imbalance lifted recall from 0.47 to 0.65.</p><p class="meta">Python · scikit-learn · SHAP · Tableau · Jan–Mar 2026 · <a href="https://github.com/anushkaagupta29/customer-churn-dashboard">GitHub</a></p></article>
-      <article class="item"><p class="where">the robot on the rug</p><h3>PID + Stanley path tracking</h3><p>A PID loop holds the target speed while a Stanley controller steers a driverless car back onto its line, in the EUFS Formula Student simulator.</p><p class="meta">ROS 2 · Python</p></article>
-      <article class="item"><p class="where">the circuit board</p><h3>Smart Elevator Controller</h3><p>An open-ended project for the Digital Systems Lab: an elevator controller in Verilog that I designed and built on my own.</p><p class="meta">Verilog · CES 2112</p></article>
+      <article class="item"><p class="where">the phone</p><h3>Telecom churn prediction</h3><p>An end-to-end pipeline that predicts which telecom customers are about to leave, explains each prediction with SHAP values, and puts the drivers in a Tableau dashboard. A Random Forest on 7,043 customers reaches an AUC-ROC of 0.816, and fixing the class imbalance lifted recall from 0.47 to 0.62.</p><p class="meta">Python · scikit-learn · SHAP · Tableau · Jan–Mar 2026 · <a href="https://github.com/anushkaagupta29/customer-churn-dashboard">GitHub</a></p></article>
+      <article class="item"><p class="where">the robot on the rug</p><h3>PID + Stanley Path-Tracking Controller</h3><p>A path-tracking controller in ROS 2 that I'm building: a PID loop for speed and a Stanley controller for steering, connected to upstream perception and planning nodes over ROS 2 topics.</p><p><b>Status:</b> in progress. No public repo yet.</p><p class="meta">ROS 2 · Python · 2026</p></article>
+      <article class="item"><p class="where">the circuit board</p><h3>Smart Elevator Controller</h3><p>A smart elevator controller in Verilog that I designed and built on my own, as the open-ended project for my Digital Systems Lab (CES 2112).</p><p><b>Status:</b> built for the Digital Systems Lab. No public repo yet.</p><p class="meta">Verilog · 2026</p></article>
       <article class="item"><p class="where">the frame on the wall</p><h3>ACET: 1st of 1,791</h3><p>Ranked 1st of 1,791 in the Actuarial Common Entrance Test of the Institute of Actuaries of India, June 2026.</p></article>
       <article class="item"><p class="where">the lanyards on the wall</p><h3>Clubs at Manipal</h3><p>Executive, Public Relations and Outreach at E-Cell, the Entrepreneurship Cell. Management committee member at The Turing Circle (TTC), and at IEEE.</p><p class="meta">E-Cell · TTC · IEEE</p></article>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="h-notes">
+  <section class="block" id="logbook" aria-labelledby="h-notes">
     <h2 id="h-notes">Logbook</h2>
-    <p class="sub">Write-ups of things I've built and things I'm learning. <a href="#logbook">The whole logbook</a></p>
-    <ul class="posts" id="flatNotes"></ul>
+    <p class="sub">Short, dated notes on things I've built and things I'm learning.</p>
+    <div class="items">
+      <article class="item" id="log-cs1"><p class="where">Dec 2026 · the frame on the wall</p><h3>Starting CS1</h3><p>After topping ACET in June (1st of 1,791), I'm now a student member of the Institute of Actuaries of India, and CS1, Actuarial Statistics, is the first paper I'm preparing for. I'm right at the start.</p><p>The syllabus has five parts: data analysis, random variables and distributions, statistical inference, regression, and Bayesian statistics. Regression is the biggest, at 30% of the paper.</p><p class="meta">Actuarial · Statistics</p></article>
+      <article class="item" id="log-fifty-places"><p class="where">24 Oct 2026 · the tablet</p><h3>1,000 people, 50 places</h3><p>I load-tested ShiftKart, the shift-staffing marketplace I built with AI-assisted development, by having 1,000 workers tap Accept on the same 50-slot shift at once. Exactly 50 were booked, the other 950 got a clear "shift full" answer, there were no server errors, and the ledger still summed to zero.</p><p>What stops a 51st booking is one conditional <code>UPDATE</code> that only adds a booking while <code>filled_count</code> is below the headcount, plus the row lock Postgres takes on that shift, so the requests queue up instead of racing. Next time I'd run the same test against a real managed database over the network, because my laptop run didn't measure network latency, TLS or a cloud database's I/O.</p><p>The <a href="https://github.com/anushkaagupta29/shiftkart/blob/main/docs/LOAD_TEST.md">load-test results</a> and the <a href="https://github.com/anushkaagupta29/shiftkart/blob/main/apps/api/src/booking.ts">booking code</a> are on GitHub.</p><p class="meta">PostgreSQL · Concurrency · Load testing</p></article>
+      <article class="item" id="log-churn-shap"><p class="where">Mar 2026 · the phone</p><h3>Catching more of the customers who leave</h3><p>My first Random Forest on 7,043 telecom customers had an AUC-ROC of 0.816, but it caught only 47% of the customers who actually left, because leavers are the minority class. Setting <code>class_weight='balanced'</code> made a missed leaver cost more during training, and recall rose to 0.62, at the price of more false alarms.</p><p>SHAP showed what drives the risk: month-to-month contracts, short tenure and fiber-optic internet. I turned each customer's top SHAP values into a one-line reason, so a retention team can see why someone might leave, not just who.</p><p>The <a href="https://github.com/anushkaagupta29/customer-churn-dashboard">notebooks are on GitHub</a>.</p><p class="meta">Machine learning · SHAP</p></article>
+    </div>
   </section>
 
   <section class="block" aria-labelledby="h-me">
@@ -356,9 +367,9 @@ body.drafts p.note{display:block}
   </section>
 
   <section class="block" aria-labelledby="h-contact">
-    <h2 id="h-contact">Say hello</h2>
+    <h2 id="h-contact">Contact</h2>
     <p class="sub">Open to Summer 2027 internships in software, data and quantitative research.</p>
-    <div class="contact"><code>anushkaguptacoreinbox@gmail.com</code><a href="Anushka_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="https://github.com/anushkaagupta29">GitHub</a><a href="https://www.linkedin.com/in/anushka-gupta-9a06a439b/">LinkedIn</a></div>
+    <div class="contact"><a href="mailto:anushkaguptacoreinbox@gmail.com">anushkaguptacoreinbox@gmail.com</a><a href="Anushka_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="https://github.com/anushkaagupta29">GitHub</a><a href="https://www.linkedin.com/in/anushka-gupta-9a06a439b/">LinkedIn</a></div>
   </section>
 
   <footer><span>Anushka Gupta · based in New Delhi · college in Manipal</span><span>Room built with three.js</span></footer>
@@ -411,20 +422,21 @@ body.drafts p.note{display:block}
     {id:'phone', chip:'Churn model', label:'Phone · churn prediction', where:'on the phone', title:'Telecom churn prediction',
      anchor:[3.6,2.95,-2.62], view:{t:[3.5,2.6,-2.65], az:.62, pol:.62, d:6},
      html:`<p>An end-to-end pipeline that predicts which telecom customers are about to leave. Every prediction comes with SHAP values that explain it, and the drivers go into a Tableau dashboard a retention team could use.</p>
-       <p>The model is a Random Forest trained on 7,043 customers, with an AUC-ROC of 0.816. Recall on customers who actually left was 0.47 at first; fixing the class imbalance brought it to 0.65, so the model misses far fewer of the people a retention team needs to reach.</p>
+       <p>The model is a Random Forest trained on 7,043 customers, with an AUC-ROC of 0.816. Recall on customers who actually left was 0.47 at first; weighting the classes to fix the imbalance brought it to 0.62, so the model misses fewer of the people a retention team needs to reach.</p>
        <p class="meta">Python · SQL · scikit-learn · SHAP · Tableau · Jan–Mar 2026</p>
-       <p><a href="${GH}/customer-churn-dashboard">See it on GitHub ↗</a></p>
+       <p><a href="${GH}/customer-churn-dashboard">See it on GitHub ↗</a> · <a href="#note-churn-shap">Read the logbook entry</a></p>
        <p class="meta">The screen shows a made-up customer to illustrate the idea.</p>`},
-    {id:'rover', chip:'Path tracking', label:'Robot · path tracking', where:'the robot on the rug', title:'PID + Stanley path tracking',
+    {id:'rover', chip:'Path tracking', label:'Robot · path tracking', where:'the robot on the rug', title:'PID + Stanley Path-Tracking Controller',
      anchor:[0.4,.75,1.6], view:{t:[0.4,.4,1.5], az:.8, pol:.88, d:9},
-     html:`<p>A PID loop holds the target speed while a Stanley controller steers a driverless car back onto its line, inside the EUFS Formula Student simulator on ROS 2.</p>
+     html:`<p>A path-tracking controller in ROS 2 that I'm building: a PID loop for speed and a Stanley controller for steering, connected to upstream perception and planning nodes over ROS 2 topics.</p>
+       <p><b>Status:</b> in progress. No public repo yet.</p>
        <p class="eq">δ = ψ<sub>e</sub> + arctan(k · e / v)</p>
        <p><b>Try it:</b> click anywhere on the floor. The robot plans a curve to that spot and follows it with the same Stanley steering law. The dashed pink line is the plan, the blue line is where it actually drove, and it reports its average cross-track error when it arrives.</p>
-       <p class="meta">When it's done it drives back to its taped figure-eight.</p>`},
-    {id:'fpga', chip:'Elevator FPGA', label:'Circuit board · smart elevator', where:'the board next to the laptop', title:'Smart Elevator Controller',
+       <p class="meta">The robot in this room is a demo of the steering law, not the real project. When it's done it drives back to its taped figure-eight.</p>`},
+    {id:'fpga', chip:'Elevator', label:'Circuit board · smart elevator', where:'the board next to the laptop', title:'Smart Elevator Controller',
      anchor:[-0.1,3.0,-2.38], view:{t:[-0.1,2.6,-2.45], az:.42, pol:.82, d:6},
-     html:`<p>An open-ended project for the Digital Systems Lab (CES 2112): a smart elevator controller in Verilog, which I designed and built on my own.</p>
-       <p class="meta">The display on the board counts floors as the lift moves.</p>
+     html:`<p>A smart elevator controller in Verilog that I designed and built on my own, as the open-ended project for my Digital Systems Lab (CES 2112).</p>
+       <p><b>Status:</b> built for the Digital Systems Lab. No public repo yet.</p>
        <p class="note">note to self: add a short demo clip</p>`},
     {id:'shelf', chip:'Bookshelf', label:'Bookshelf', where:'the bookshelf', title:'The bookshelf',
      anchor:[-2.05,5.15,-3.35], view:{t:[-1.4,4.9,-3.6], az:.36, pol:1.18, d:8},
@@ -492,104 +504,26 @@ body.drafts p.note{display:block}
 
   // ---------- notes (blog) ----------
   const POSTS = [
-    {slug:'fifty-places', where:'from the tablet', title:'1,000 taps, 50 places', tags:['TypeScript','PostgreSQL','Concurrency'],
-     excerpt:'Load-testing ShiftKart: a thousand people tap Accept on a 50-place shift at the same moment. Exactly 50 should get it.',
-     body:`<p>ShiftKart is a shift-staffing marketplace for India that I built as a learning project, with Bengaluru as the launch city. A business posts a shift with 50 places and pays for it up front. Workers open the app and tap Accept. If a popular shift goes live and a thousand people tap at the same moment, exactly 50 of them should get it: not 51, and not 49 because something fell over.</p>
-<h2>The test</h2>
-<p>So I tested exactly that: 1,000 simultaneous Accept requests against one 50-place shift. The result was exactly 50 bookings, zero server errors, and a ledger that still balanced afterwards, at about 880 requests a second on a laptop.</p>
-<h2>Why the ledger matters too</h2>
-<p>Counting bookings correctly is only half the job, because each booking moves money. ShiftKart keeps money in per-shift escrow on a double-entry ledger. Every movement is written as two matching entries, nothing is ever edited or deleted, amounts are whole numbers of paise, and the database itself refuses any write that would leave the books unbalanced.</p>
-<h2>Never paying twice</h2>
-<p>Networks retry. A payment provider can send the same webhook twice, and a phone can resend a request after a timeout. Every payment, refund and payout in ShiftKart is idempotent, so a repeated request can never move money a second time. Webhooks are signed and de-duplicated, and a nightly job reconciles the ledger against the payment provider.</p>
-<h2>How it was built</h2>
-<p>I built ShiftKart with Claude Code as an AI pair programmer, and the commit history shows that. My part was deciding what the product must and must not do, making the design calls, and checking the work: automated tests and a load test at every phase (294 tests and 6 end-to-end browser journeys by the end), and every demo flow clicked through by hand.</p>
-<p>The code is on <a href="https://github.com/anushkaagupta29/shiftkart">GitHub</a>. <code>apps/api/src/ledger.ts</code>, <code>money.ts</code> and <code>booking.ts</code> are the files to read first.</p>
-<p class="note">note to self: explain in my own words how booking.ts stops the 51st booking, and link the load-test script</p>`},
-    {slug:'window-functions', where:'from the laptop', title:'Window functions did most of the work', tags:['SQL','Python','LLMs'],
-     excerpt:'Comparing five years of P&amp;L for Zomato, Nykaa and Paytm, and why the SQL does the maths before Gemini writes a word.',
-     body:`<p>Business Health Monitor started with one question: how healthy are Zomato, Nykaa and Paytm, year by year? Answering it meant getting five years of profit-and-loss data for three companies into one place, so they could be compared like with like.</p>
-<h2>One table, three companies</h2>
-<p>All the P&amp;L lines live in a single SQLite table, one row per company per fiscal year. With everything in one table, each comparison is the same query with a different filter instead of three separate scripts.</p>
-<h2>Growth is one LAG away</h2>
-<p>Year-on-year growth needs last year's number sitting next to this year's. A window function does that without a self-join. The query looks something like this:</p>
-<pre><code>SELECT company, fiscal_year, revenue,
-       ROUND(100.0 * (revenue - LAG(revenue) OVER w)
-             / LAG(revenue) OVER w, 1)           AS yoy_growth_pct,
-       ROUND(1.0 * total_expenses / revenue, 3)  AS cost_ratio
-FROM pnl
-WINDOW w AS (PARTITION BY company ORDER BY fiscal_year);</code></pre>
-<p><code>PARTITION BY company</code> keeps Zomato's history separate from Nykaa's, and <code>ORDER BY fiscal_year</code> makes <code>LAG</code> mean "the year before". Each company's first year comes out as NULL, which is correct: there is no earlier year to compare it with.</p>
-<h2>Numbers first, words second</h2>
-<p>The Gemini API writes the health report for each company, but it only sees figures that SQL has already computed. The model's job is to explain the numbers, not to work them out.</p>
-<p class="note">note to self: add one real finding from the data and a chart from the repo</p>`},
-    {slug:'churn-shap', where:'from the phone', title:'A churn score is not enough', tags:['Machine learning','SHAP','Tableau'],
-     excerpt:'A model that says a customer will leave is useful. One that says why is something a retention team can act on.',
-     body:`<p>A model that says a customer is 82% likely to leave is useful. A model that also says why is more useful, because the why is what a retention team can act on.</p>
-<h2>The pipeline</h2>
-<p>The churn project runs end to end: clean the telecom customer data, train a classifier, score every customer, then explain each score.</p>
-<h2>What SHAP adds</h2>
-<p>SHAP values split one prediction into a contribution from each feature, and they add up: the model's average prediction plus every feature's contribution equals that customer's score. So for any one person you can read off which features pushed their risk up and which pulled it down.</p>
-<p>The phone on my desk shows a made-up example. A month-to-month contract and a short tenure push the risk up; paying by auto-pay pulls it down.</p>
-<h2>Where it ends up</h2>
-<p>Scores and their drivers go into a Tableau dashboard, so someone who never opens a notebook can filter to the high-risk customers and see the main reasons in one view.</p>
-<h2>How well it does</h2>
-<p>The model is a Random Forest trained on 7,043 customers, and it scores an AUC-ROC of 0.816. The number I cared about more was recall on the customers who actually left: it started at 0.47, because people who leave are the minority class. After dealing with that class imbalance it rose to 0.65. For a retention team a missed leaver costs more than a false alarm, so that is the trade worth making.</p>
-<p class="note">note to self: add the top features from the real data</p>`},
-    {slug:'stanley-controller', where:'from the rug', title:'Steering with one line of maths', tags:['Control','ROS 2'],
-     excerpt:'How a Stanley controller keeps a driverless car on its line, and what the gain k actually does.',
-     body:`<p>The path-tracking project keeps a driverless car on its racing line in the EUFS Formula Student simulator. Two controllers share the job: a PID loop for speed, and a Stanley controller for steering.</p>
-<h2>The steering law</h2>
-<pre><code>δ = ψe + arctan( k · e / v )</code></pre>
-<p><code>δ</code> is the steering angle. <code>ψe</code> is the heading error, the angle between where the car points and where the path points. <code>e</code> is the cross-track error, how far the front axle sits from the path. <code>v</code> is the speed, and <code>k</code> is a gain you tune.</p>
-<h2>Why it works</h2>
-<p>The first term turns the wheels to match the direction of the path. The second pulls the car sideways back onto the line. Dividing by speed makes that pull gentler at high speed, where a sharp correction would unsettle the car. At very low speed the fraction grows large, so a small constant is usually added to <code>v</code> to keep it in check.</p>
-<h2>Tuning k</h2>
-<p>A high <code>k</code> snaps the car back onto the line but makes it twitchy. A low <code>k</code> is smooth but drifts wide on every bend. The right value sits in between, and it changes with the speed you run at.</p>
-<h2>Speed is its own loop</h2>
-<p>The PID controller compares target speed with actual speed and sets throttle and brake. Keeping speed and steering in separate loops means each can be tuned on its own.</p>
-<p class="note">note to self: add a plot of cross-track error from the simulator and the k I settled on</p>`},
-    {slug:'elevator-fsm', where:'from the circuit board', title:'An elevator is a state machine', tags:['Verilog','Digital design'],
-     excerpt:'From the Digital Systems Lab project: thinking about a lift as a handful of states and the rules between them.',
-     body:`<p>For the Digital Systems Lab's open-ended experiment, I built a smart elevator controller in Verilog on my own. The useful first step is to stop thinking about motors and buttons and describe the lift as a finite state machine.</p>
-<h2>A handful of states</h2>
-<p>At any moment a simple lift is doing one of four things: waiting, going up, going down, or holding its doors open. Requests from the floor buttons and the current floor decide which state comes next.</p>
-<h2>The shape in Verilog</h2>
-<p>A sketch of the structure, not our final design:</p>
-<pre><code>localparam IDLE = 2'd0, UP = 2'd1, DOWN = 2'd2, DOOR = 2'd3;
-reg [1:0] state, next;
-
-always @(posedge clk or posedge rst)
-  if (rst) state &lt;= IDLE;
-  else     state &lt;= next;
-
-always @(*) begin
-  next = state;
-  case (state)
-    IDLE: if (req_here)       next = DOOR;
-          else if (req_above) next = UP;
-          else if (req_below) next = DOWN;
-    UP:   if (req_here)       next = DOOR;
-    DOWN: if (req_here)       next = DOOR;
-    DOOR: if (door_done)      next = IDLE;
-  endcase
-end</code></pre>
-<p>One block is clocked and only stores the state. The other is combinational and only decides the next state. Keeping them apart makes the design easier to read and to simulate.</p>
-<h2>The "smart" part</h2>
-<p>The interesting decision is which request to serve next. Real lifts tend to keep going in their current direction while there are requests ahead, then turn around, instead of chasing whichever button was pressed last.</p>
-<p class="note">note to self: add how I handled requests, and a waveform from simulation</p>`},
+    {slug:'cs1', date:'Dec 2026', where:'from the frame on the wall', title:'Starting CS1', tags:['Actuarial','Statistics'],
+     excerpt:`After ACET, the first actuarial paper I'm preparing for.`,
+     body:`<p>After topping ACET in June (1st of 1,791), I'm now a student member of the Institute of Actuaries of India, and CS1, Actuarial Statistics, is the first paper I'm preparing for. I'm right at the start.</p><p>The syllabus has five parts: data analysis, random variables and distributions, statistical inference, regression, and Bayesian statistics. Regression is the biggest, at 30% of the paper.</p>`},
+    {slug:'fifty-places', date:'24 Oct 2026', where:'from the tablet', title:'1,000 people, 50 places', tags:['PostgreSQL','Concurrency','Load testing'],
+     excerpt:`Load-testing ShiftKart: 1,000 simultaneous Accepts on a 50-slot shift, and exactly 50 got in.`,
+     body:`<p>I load-tested ShiftKart, the shift-staffing marketplace I built with AI-assisted development, by having 1,000 workers tap Accept on the same 50-slot shift at once. Exactly 50 were booked, the other 950 got a clear "shift full" answer, there were no server errors, and the ledger still summed to zero.</p><p>What stops a 51st booking is one conditional <code>UPDATE</code> that only adds a booking while <code>filled_count</code> is below the headcount, plus the row lock Postgres takes on that shift, so the requests queue up instead of racing. Next time I'd run the same test against a real managed database over the network, because my laptop run didn't measure network latency, TLS or a cloud database's I/O.</p><p>The <a href="https://github.com/anushkaagupta29/shiftkart/blob/main/docs/LOAD_TEST.md">load-test results</a> and the <a href="https://github.com/anushkaagupta29/shiftkart/blob/main/apps/api/src/booking.ts">booking code</a> are on GitHub.</p>`},
+    {slug:'churn-shap', date:'Mar 2026', where:'from the phone', title:'Catching more of the customers who leave', tags:['Machine learning','SHAP'],
+     excerpt:`Recall from 0.47 to 0.62 by fixing class imbalance, and what SHAP showed.`,
+     body:`<p>My first Random Forest on 7,043 telecom customers had an AUC-ROC of 0.816, but it caught only 47% of the customers who actually left, because leavers are the minority class. Setting <code>class_weight='balanced'</code> made a missed leaver cost more during training, and recall rose to 0.62, at the price of more false alarms.</p><p>SHAP showed what drives the risk: month-to-month contracts, short tenure and fiber-optic internet. I turned each customer's top SHAP values into a one-line reason, so a retention team can see why someone might leave, not just who.</p><p>The <a href="https://github.com/anushkaagupta29/customer-churn-dashboard">notebooks are on GitHub</a>.</p>`},
   ];
-  const mins = p => Math.max(2, Math.round(p.body.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length / 200));
-  const postRow = p => `<li><a href="#note-${p.slug}"><span class="where">${p.where}</span><span><span class="t">${p.title}</span><span class="ex">${p.excerpt}</span><span class="meta">${mins(p)} min read · ${p.tags.join(' · ')}</span></span></a></li>`;
-  document.getElementById('flatNotes').innerHTML = POSTS.slice(0,3).map(postRow).join('');
+  const postRow = p => `<li><a href="#note-${p.slug}"><span class="where">${p.where}</span><span><span class="t">${p.title}</span><span class="ex">${p.excerpt}</span><span class="meta">${p.date} · ${p.tags.join(' · ')}</span></span></a></li>`;
   OBJ.find(o => o.id === 'notes').html = `<p>I write up what I build and what I'm learning.</p>
     <ul class="cardposts">${POSTS.map(p => `<li><a href="#note-${p.slug}">${p.title}</a></li>`).join('')}</ul><p><a href="#logbook">The whole logbook →</a></p>`;
   const notesEl = document.getElementById('notes'), flatEl = document.querySelector('.flat');
   const ntop = page => `<div class="ntop"><a class="home" href="#room">Anushka Gupta</a><nav aria-label="Site"><a href="#room">The room</a><a href="#logbook"${page === 'notes' ? ' aria-current="page"' : ''}>Logbook</a></nav></div>`;
-  const renderIndex = () => `<div class="wrap">${ntop('notes')}<header class="nhead"><h1>Logbook</h1><p>Write-ups of things I've built and things I'm learning. Each one starts from something in my room.</p></header><ul class="posts">${POSTS.map(postRow).join('')}</ul></div>`;
+  const renderIndex = () => `<div class="wrap">${ntop('notes')}<header class="nhead"><h1>Logbook</h1><p>Short, dated notes on things I've built and things I'm learning.</p></header><ul class="posts">${POSTS.map(postRow).join('')}</ul></div>`;
   function renderPost(i){
     const p = POSTS[i], prev = POSTS[i-1], next = POSTS[i+1];
     return `<div class="wrap">${ntop('post')}<article class="post"><a class="back" href="#logbook">← The whole logbook</a><p class="where">${p.where}</p><h1>${p.title}</h1>
-      <p class="meta">${mins(p)} min read · ${p.tags.join(' · ')}</p><div class="prose">${p.body}</div></article>
+      <p class="meta">${p.date} · ${p.tags.join(' · ')}</p><div class="prose">${p.body}</div></article>
       <nav class="pn" aria-label="More from the logbook">${prev ? `<a href="#note-${prev.slug}"><span>← Previous</span><b>${prev.title}</b></a>` : '<span></span>'}${next ? `<a href="#note-${next.slug}"><span>Next →</span><b>${next.title}</b></a>` : `<a href="#room"><span>Back to</span><b>the room →</b></a>`}</nav></div>`;
   }
   let leaveRoom = () => { if (current >= 0) closeCard(); };
@@ -613,7 +547,7 @@ end</code></pre>
   function renderTerm(){ const out = document.getElementById('tout'); if (!out) return;
     out.innerHTML = termState.lines.map(l => `<div class="${l.c || ''}">${esc(l.t)}</div>`).join(''); out.scrollTop = out.scrollHeight; }
   const say = (t, c='') => termState.lines.push({t, c});
-  const OPEN = {'trunk':'trunk', 'schools':'trunk', 'clubs':'ecell', 'ecell':'ecell', 'e-cell':'ecell', 'ttc':'ecell', 'ieee':'ecell', 'shiftkart':'shiftkart', 'health-monitor':'laptop', 'churn-model':'phone', 'path-tracking':'rover', 'elevator-fpga':'fpga', 'shelf':'shelf', 'acet':'acet', 'about':'about', 'me':'about', 'contact':'door', 'door':'door', 'manipal':'window', 'window':'window'};
+  const OPEN = {'trunk':'trunk', 'schools':'trunk', 'clubs':'ecell', 'ecell':'ecell', 'e-cell':'ecell', 'ttc':'ecell', 'ieee':'ecell', 'shiftkart':'shiftkart', 'health-monitor':'laptop', 'churn-model':'phone', 'path-tracking':'rover', 'elevator-fpga':'fpga', 'elevator':'fpga', 'shelf':'shelf', 'acet':'acet', 'about':'about', 'me':'about', 'contact':'door', 'door':'door', 'manipal':'window', 'window':'window'};
   function runCmd(raw){
     const cmd = raw.trim(); if (!cmd) return; termState.active = true; say('$ ' + cmd, 'cmd');
     const [c, ...rest] = cmd.toLowerCase().split(/\s+/), arg = rest.join(' ');
@@ -622,7 +556,7 @@ end</code></pre>
       case 'help': say('whoami · projects · skills · logbook · contact · open <name>'); say('map · rain · lights · music · drive · tour · diwali · date · quack · clear · exit'); say('…and one for recruiters: sudo hire anushka', 'dim'); break;
       case 'whoami': say('Anushka Gupta. CS & Engineering at MIT Manipal, 2025–2029.'); say('Born in Jaipur, seven schools across India.'); say('Clubs: E-Cell (PR & Outreach) · The Turing Circle · IEEE.'); say("try: map", 'dim'); break;
       case 'map': say('scrolling to the map…'); renderTerm(); hooks.redraw && hooks.redraw(); setTimeout(() => { overview(); hooks.map && hooks.map(); }, 300); return;
-      case 'ls': case 'projects': say('shiftkart   health-monitor   churn-model   path-tracking   elevator-fpga'); say("try: open shiftkart", 'dim'); break;
+      case 'ls': case 'projects': say('shiftkart   health-monitor   churn-model   path-tracking   elevator'); say("try: open shiftkart", 'dim'); break;
       case 'skills': say('Python · TypeScript · SQL · C · Java · Verilog'); say('PostgreSQL · ROS 2 · SHAP · Tableau'); break;
       case 'notes': case 'logbook': POSTS.forEach(p => say('· ' + p.title)); say('try: open logbook', 'dim'); break;
       case 'contact': case 'email': say(EMAIL, 'ok'); say('github.com/anushkaagupta29'); break;
